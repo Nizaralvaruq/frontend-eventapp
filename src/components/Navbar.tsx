@@ -7,7 +7,7 @@ const [menuOpen, setMenuOpen] = React.useState(false);
 const { token } = useAuthStore();
 
     return (
-        <nav className='fixed top-0 z-100 backdrop-blur-sm flex items-center justify-between w-full md:px-16 lg:px-24 xl:px-32 py-4'>
+        <nav className='sticky top-0 z-100 backdrop-blur-sm flex items-center justify-between w-full md:px-16 lg:px-24 xl:px-32 py-4'>
             <a href='https://prebuiltui.com' aria-label='Prebuilt UI Logo'>
                 <img src="/image/logo.png" alt="Logo" className="h-12 w-auto" />
             </a>
@@ -25,8 +25,8 @@ const { token } = useAuthStore();
             Login
             </Link>
             )
-            
-            }        
+
+            }
                     <button aria-label='close menu' className='size-6 md:hidden' onClick={() => setMenuOpen(false)}>
                         <svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' className='lucide lucide-x'>
                             <path d='M18 6 6 18M6 6l12 12' />

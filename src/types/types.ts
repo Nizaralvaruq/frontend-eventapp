@@ -15,7 +15,7 @@ export interface EventType{
 };
 
 export interface UserType {
-    id: number;
+    ID: number;
     name: string;
     email: string;
     CreatedAt?: string;
@@ -25,6 +25,12 @@ export interface UserType {
     Events: null;
 };
 
+export interface ResponseLoginUserType{
+    id: number;
+    name: string;
+    email: string;
+    Events: null
+}
 export interface EventFormData {
     name?: string;
     description?: string;

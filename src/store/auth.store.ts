@@ -1,11 +1,13 @@
 import { create } from 'zustand';
 import Cookies from 'js-cookie';
-import { UserType } from '../types/types';
+import { ResponseLoginUserType } from '../types/types';
 
 interface AuthState {
-    user: UserType | null;
+    user: ResponseLoginUserType | null;
     token: string | null;
-    setTokenData: (user: UserType, token: string) => void;
+    setTokenData:(
+        user: ResponseLoginUserType,
+        token: string) => void;
     removeTokenData: () => void;
 }
 

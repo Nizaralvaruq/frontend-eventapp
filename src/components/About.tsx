@@ -18,7 +18,7 @@ return (
                         Ship Beautiful Frontends Without the Overhead — Customizable, Scalable and Developer-Friendly UI
                         Components.
                     </p>
-            
+
                     <div className="flex flex-col gap-10 mt-6">
                         <div className="flex items-center gap-4">
                             <div className="size-9 p-2 bg-indigo-50 border border-indigo-200 rounded">
@@ -50,7 +50,7 @@ return (
                     </div>
                 </div>
             </div>
-        
+
         </section>
 )
 }

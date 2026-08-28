@@ -16,6 +16,7 @@ import ProtectedRoute from "./Guard/ProtectedRoute";
 import DashboardEvent from "./pages/DashboardEvent";
 import CreateEvent from "./pages/dashboard/CreateEvent";
 import UpdateEvent from "./pages/dashboard/UpdateEvent";
+import DashboardBookingView from "./pages/DashboardBookingView";
 function App() {
     return (
         <>
@@ -36,6 +37,7 @@ function App() {
                         <Route path="events" element={<DashboardEvent />} />
                         <Route path="events/create" element={<CreateEvent />} />
                         <Route path="events/:id/edit" element={<UpdateEvent />} />
+                        <Route path="booking" element={<DashboardBookingView />} />
                     </Route>
                 </Route>
             </Routes>

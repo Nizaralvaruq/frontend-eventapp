@@ -6,6 +6,7 @@ interface Props {
   title: string;
   children: ReactNode;
 }
+
 const ModelDialog = ({ isOpen, onClose, title, children }: Props) => {
   if (!isOpen) return null ;
 
@@ -18,7 +19,7 @@ const ModelDialog = ({ isOpen, onClose, title, children }: Props) => {
         <button
           onClick={onClose}
           type="button"
-          className="text-2x text-gray-400 hover:text-gray-600"
+          className="text-2xl text-gray-400 hover:text-gray-600"
         >
           <X />
         </button>

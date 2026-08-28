@@ -7,6 +7,7 @@ import { EventType } from "../types/types";
 import formatDateTime from "../config/datetime";
 import useAuthStore from "../store/auth.store";
 import ModelDialog from "../components/ModelDialog";
+import { toast } from "react-toastify";
 
 const DetailPage = () => {
   const { id } = useParams();
@@ -23,6 +24,7 @@ const DetailPage = () => {
     try {
       const response = await CustomFetch.get(`/events/${id}`);
       setEventData(response.data.event);
+      console.log(response.data.event)
     } catch (error: any) {
       if (error.response.status == 404) {
         setNotFound(true);
@@ -32,10 +34,28 @@ const DetailPage = () => {
     }
   };
 
+  const handleCreateBooking = async(e:any) => {
+    e.preventDefault();
+    try {
+      await CustomFetch.post("/booking",{
+        phone: phone,
+        eventId: Number(id)
+      })
+      toast.success('Berhasil Booking Event');
+      setOpen(false);
+      FetchDetailEvent();
+    } catch (error: any) {
+      const message =
+      error.response?.data?.error ||
+      error.response?.data?.message ||
+      "Booking gagal";
+      toast.error(message);
+    }
+  }
+
   useEffect(() => {
     FetchDetailEvent();
   }, [id]);
-
   if (loading) {
     return (
       <div className="max-w-6xl mx-auto my-32 min-h-screen px-8">
@@ -104,11 +124,16 @@ const DetailPage = () => {
               Booking Event
             </button>
           ) : null}
-
           <ModelDialog onClose={() =>setOpen(false)}
           isOpen={isOpen}
           title={`Booking Event ${eventData.name}`}>
-          <h1>tesn123</h1>
+          <form onSubmit={handleCreateBooking}>
+            <input type="text" className="w-full border mt-1 border-gray-500/30 outline-none rounded p-2" placeholder="masukan nomor telephone anda" value={phone}
+            onChange={(e) => setPhone(e.target.value)}/>
+            <button type="submit" className="w-full cursor-pointer my-3 bg-blue-500 hover:bg-blue-600/90 active:scale-95 transition py-2.5 rounded text-white">
+            Booking
+            </button>
+          </form>
           </ModelDialog>
         </div>
       )}

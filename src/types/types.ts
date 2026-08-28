@@ -10,7 +10,7 @@ export interface EventType{
     UpdatedAt: string;
     DeletedAt: string | null;
     userId: number;
-    listBooking: null;
+    listBooking: null | BookingType[];
     user: UserType
 };
 
@@ -31,6 +31,21 @@ export interface ResponseLoginUserType{
     email: string;
     Events: null
 }
+
+export interface BookingType {
+    "ID": number
+    "CreatedAt": string,
+    "UpdatedAt": string,
+    "DeletedAt": null,
+    "bookingCode": string,
+    "phone": string,
+    "userId": number,
+    "eventId": number,
+    "user": UserType,
+    "event": EventType
+}
+
+
 export interface EventFormData {
     name?: string;
     description?: string;
